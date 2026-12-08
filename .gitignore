@@ -1,0 +1,67 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jar
+*.war
+*.ear
+
+# Files for the Artifactory Plugin
+*.class
+bin/
+
+# Gradle files
+.gradle/
+build/
+**/build/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# Local configuration file (sdk path, ndk path, etc.)
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+out/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin
+*.kt.compiled
+*.class
+.kotlin/
+
+# Signing & secrets (do not commit keystores or API keys)
+*.jks
+*.keystore
+*.p12
+*.key
+*.pem
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+secrets.properties
+
+# OS-generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
