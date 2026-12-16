@@ -5,12 +5,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.ctis487_project.databinding.ActivityProfilePageBinding
 
-class MainActivity : AppCompatActivity() {
+class ProfilePage : AppCompatActivity() {
+    lateinit var profileBinding : ActivityProfilePageBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-      
+        setContentView(profileBinding.root)
     }
 }
