@@ -1,4 +1,4 @@
-package com.example.ctis487_project.data
+package com.example.ctis487_project.DB
 
 import androidx.room.Dao
 import androidx.room.Insert

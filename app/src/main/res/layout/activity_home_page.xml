@@ -238,14 +238,6 @@
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSeeAllMeals"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="See all"
-                    android:textAllCaps="false"
-                    android:textColor="#20B2AA" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView

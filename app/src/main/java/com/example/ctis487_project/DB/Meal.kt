@@ -1,7 +1,8 @@
-package com.example.ctis487_project.data
+package com.example.ctis487_project.DB
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(tableName = "meals")
 data class Meal(

@@ -1,10 +1,9 @@
-package com.example.ctis487_project.data
+package com.example.ctis487_project.DB
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.example.ctis487_project.DB.User
 
 @Entity(
     tableName = "allergies",
