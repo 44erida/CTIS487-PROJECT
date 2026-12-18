@@ -1,0 +1,145 @@
+[
+  {
+    "name": "Lemon Herb Chicken & Quinoa Bowl",
+    "swapTip": "Use lemon juice instead of cream-based dressing",
+    "imageRes": "meal_chicken_quinoa",
+    "prepMinutes": 25,
+    "calories": 420,
+    "recipe": "1. Marinate chicken breast with lemon juice, olive oil, garlic and herbs for 10 minutes.\n2. Cook quinoa in water for 15 minutes.\n3. Grill the chicken 6-7 minutes per side.\n4. Serve over quinoa with cucumber and cherry tomatoes.",
+    "allergens": "",
+    "dietTags": "Halal,Low Sodium,No Added Sugar",
+    "isDishOfTheDay": true
+  },
+  {
+    "name": "Baked Salmon & Sweet Potato",
+    "swapTip": "Swap butter for olive oil",
+    "imageRes": "meal_salmon_sweet_potato",
+    "prepMinutes": 35,
+    "calories": 480,
+    "recipe": "1. Preheat oven to 200°C.\n2. Cube sweet potatoes, toss with olive oil and salt, bake 15 minutes.\n3. Add salmon fillets with lemon slices and bake another 15 minutes.\n4. Serve with steamed greens.",
+    "allergens": "",
+    "dietTags": "Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Chickpea Vegetable Curry",
+    "swapTip": "Use coconut milk instead of cream",
+    "imageRes": "meal_chickpea_curry",
+    "prepMinutes": 30,
+    "calories": 390,
+    "recipe": "1. Sauté onion, garlic and ginger in oil.\n2. Add curry spices and canned tomatoes.\n3. Add chickpeas and diced vegetables with coconut milk.\n4. Simmer 20 minutes and serve with rice.",
+    "allergens": "",
+    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Greek Yogurt Berry Parfait",
+    "swapTip": "Use coconut yogurt for a dairy-free version",
+    "imageRes": "meal_yogurt_parfait",
+    "prepMinutes": 10,
+    "calories": 250,
+    "recipe": "1. Layer Greek yogurt in a glass.\n2. Add mixed berries.\n3. Repeat layers and top with a few berries.",
+    "allergens": "Dairy",
+    "dietTags": "Vegetarian,Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Garlic Shrimp Zucchini Noodles",
+    "swapTip": "Swap shrimp for grilled chicken if shellfish-free",
+    "imageRes": "meal_shrimp_zoodles",
+    "prepMinutes": 20,
+    "calories": 310,
+    "recipe": "1. Spiralize zucchini.\n2. Sauté shrimp in olive oil and garlic for 3 minutes per side.\n3. Add zucchini noodles and cook 2 minutes.\n4. Finish with lemon juice and parsley.",
+    "allergens": "Shellfish",
+    "dietTags": "Keto,Low Sodium,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Tofu Veggie Stir-Fry",
+    "swapTip": "Swap tofu for chickpeas if avoiding soy",
+    "imageRes": "meal_tofu_stirfry",
+    "prepMinutes": 20,
+    "calories": 340,
+    "recipe": "1. Press and cube the tofu, then pan-fry until golden.\n2. Stir-fry broccoli, peppers and carrots.\n3. Add tofu back with ginger and garlic.\n4. Serve hot over rice.",
+    "allergens": "Soy",
+    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Whole Wheat Pasta Primavera",
+    "swapTip": "Use rice or corn pasta for a gluten-free version",
+    "imageRes": "meal_pasta_primavera",
+    "prepMinutes": 25,
+    "calories": 450,
+    "recipe": "1. Boil whole wheat pasta until al dente.\n2. Sauté zucchini, peppers and cherry tomatoes in olive oil.\n3. Toss pasta with vegetables and fresh basil.",
+    "allergens": "Gluten,Wheat",
+    "dietTags": "Vegan,Vegetarian,Halal",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Avocado Egg Toast",
+    "swapTip": "Use gluten-free bread to make it gluten-free",
+    "imageRes": "meal_avocado_toast",
+    "prepMinutes": 10,
+    "calories": 330,
+    "recipe": "1. Toast the bread.\n2. Mash avocado with lemon juice and a pinch of salt.\n3. Spread on toast and top with a fried or boiled egg.",
+    "allergens": "Gluten,Wheat",
+    "dietTags": "Vegetarian,Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Almond Date Energy Bites",
+    "swapTip": "Use sunflower seed butter instead of almond butter",
+    "imageRes": "meal_energy_bites",
+    "prepMinutes": 15,
+    "calories": 180,
+    "recipe": "1. Blend dates, almonds and almond butter in a food processor.\n2. Roll the mixture into small balls.\n3. Chill for 30 minutes before serving.",
+    "allergens": "Tree Nuts",
+    "dietTags": "Vegan,Vegetarian,Halal",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Turkey Lettuce Wraps",
+    "swapTip": "Use lime juice instead of soy sauce",
+    "imageRes": "meal_turkey_wraps",
+    "prepMinutes": 15,
+    "calories": 280,
+    "recipe": "1. Brown ground turkey with garlic and ginger.\n2. Add diced peppers and season with lime juice and spices.\n3. Spoon into lettuce leaves and serve.",
+    "allergens": "",
+    "dietTags": "Keto,Low Sodium,Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Lentil Vegetable Soup",
+    "swapTip": "Use homemade stock to keep sodium low",
+    "imageRes": "meal_lentil_soup",
+    "prepMinutes": 40,
+    "calories": 300,
+    "recipe": "1. Sauté onion, carrot and celery.\n2. Add red lentils, water and cumin.\n3. Simmer 25 minutes until soft.\n4. Blend partially and finish with lemon juice.",
+    "allergens": "",
+    "dietTags": "Vegan,Vegetarian,Halal,Low Sodium,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Spinach Cheese Omelette",
+    "swapTip": "Skip the cheese or use a dairy-free alternative",
+    "imageRes": "meal_spinach_omelette",
+    "prepMinutes": 10,
+    "calories": 350,
+    "recipe": "1. Whisk eggs with a pinch of salt.\n2. Cook in a pan with olive oil.\n3. Add spinach and cheese, fold and serve.",
+    "allergens": "Dairy",
+    "dietTags": "Vegetarian,Keto,Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Peanut Sesame Noodle Bowl",
+    "swapTip": "Use sunflower seed butter and rice noodles for a safer version",
+    "imageRes": "meal_peanut_noodles",
+    "prepMinutes": 20,
+    "calories": 520,
+    "recipe": "1. Boil noodles and drain.\n2. Whisk peanut butter, soy sauce, lime juice and water into a sauce.\n3. Toss noodles with sauce, shredded carrots and cucumber.",
+    "allergens": "Peanuts,Soy,Gluten,Wheat",
+    "dietTags": "Vegan,Vegetarian",
+    "isDishOfTheDay": false
+  }
+]
