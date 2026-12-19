@@ -7,9 +7,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.ctis487_project.DB.AppDatabase
 import com.example.ctis487_project.DB.Meal
 import com.example.ctis487_project.databinding.ActivityHomePageBinding
 import com.example.ctis487_project.recyclerAdapters.safeMealRecyclerAdapter
+import com.example.ctis487_project.retrofit.ApiClient
+import com.example.ctis487_project.retrofit.ApiService
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class HomePage : AppCompatActivity() {
     lateinit var homeBinding : ActivityHomePageBinding
@@ -22,7 +28,6 @@ class HomePage : AppCompatActivity() {
         setContentView(homeBinding.root)
 
         mealsArr = ArrayList<Meal>()
-        mealsArr.add(Meal(0,"Burger","Salad","idk",12,500,"no","no","no",true))
         safeMealsAdapter = safeMealRecyclerAdapter(this,mealsArr)
         homeBinding.rvSafeMeals.adapter = safeMealsAdapter
 
@@ -30,7 +35,27 @@ class HomePage : AppCompatActivity() {
         layoutManager.orientation = LinearLayoutManager.VERTICAL
         homeBinding.rvSafeMeals.layoutManager = layoutManager
 
+        val appDB = AppDatabase.getInstance(this)
+        val apiService = ApiClient.getClient().create(ApiService::class.java)
 
+        apiService.getMeals().enqueue(object : Callback<List<Meal>> {
+            override fun onResponse(call: Call<List<Meal>>, response: Response<List<Meal>>) {
+                val meals = response.body()
+                if (response.isSuccessful && meals != null) {
+                    appDB.mealDao().deleteAll()
+                    appDB.mealDao().insertAll(meals)
+                    mealsArr.clear()
+                    mealsArr.addAll(appDB.mealDao().getAll())
+                    safeMealsAdapter.notifyDataSetChanged()
+                }
+            }
+
+            override fun onFailure(call: Call<List<Meal>>, t: Throwable) {
+                mealsArr.clear()
+                mealsArr.addAll(appDB.mealDao().getAll())
+                safeMealsAdapter.notifyDataSetChanged()
+            }
+        })
 
         homeBinding.bottomNav.selectedItemId = R.id.nav_home
         homeBinding.bottomNav.setOnItemSelectedListener { item ->

@@ -4,27 +4,27 @@
     "email": "merve@gmail.com",
     "password": "m",
     "restrictions": "Vegetarian,No Added Sugar",
-    "allergies": ["Peanuts", "Tree Nuts", "Soy"]
+    "allergies": "Peanuts,Tree Nuts,Soy"
   },
   {
     "fullName": "Ali Demir",
     "email": "ali.demir@allergyguard.com",
     "password": "Ali12345",
     "restrictions": "Halal,Low Sodium",
-    "allergies": ["Shellfish", "Dairy"]
+    "allergies": "Shellfish,Dairy"
   },
   {
     "fullName": "Elif Kaya",
     "email": "elif.kaya@allergyguard.com",
     "password": "Elif12345",
     "restrictions": "Vegan",
-    "allergies": ["Gluten", "Wheat", "Pollen"]
+    "allergies": "Gluten,Wheat,Pollen"
   },
   {
     "fullName": "Test User",
     "email": "test@test.com",
     "password": "123",
     "restrictions": "",
-    "allergies": []
+    "allergies": ""
   }
 ]

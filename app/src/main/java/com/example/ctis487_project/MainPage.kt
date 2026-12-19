@@ -13,7 +13,11 @@ import com.example.ctis487_project.DB.AppDatabase
 import com.example.ctis487_project.databinding.PageMainBinding
 import com.example.ctis487_project.databinding.LoginDialogBinding
 import com.google.android.material.chip.Chip
-
+import com.example.ctis487_project.retrofit.ApiClient
+import com.example.ctis487_project.retrofit.ApiService
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class MainPage : AppCompatActivity() {
     lateinit var mainBinding: PageMainBinding
@@ -24,12 +28,31 @@ class MainPage : AppCompatActivity() {
         setContentView(mainBinding.root)
 
         appDB = AppDatabase.getInstance(this)
+
+        val apiService = ApiClient.getClient().create(ApiService::class.java)
+        apiService.getUsers().enqueue(object : Callback<List<User>> {
+            override fun onResponse(call: Call<List<User>>, response: Response<List<User>>) {
+                val remoteUsers = response.body() ?: return
+                for (u in remoteUsers) {
+                    val normalizedEmail = u.email.trim().lowercase()
+                    if (appDB.userDao().getByEmail(normalizedEmail) == null) {
+                        appDB.userDao().insert(u.copy(id = 0, email = normalizedEmail))
+                    }
+                }
+            }
+
+            override fun onFailure(call: Call<List<User>>, t: Throwable) { }
+        })
+
         mainBinding.tvLoginPrompt.setOnClickListener {
             val dialog = Dialog(this)
             val dialogBinding = LoginDialogBinding.inflate(layoutInflater)
             dialog.setContentView(dialogBinding.root)
             dialog.show()
-            dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.9).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
+            dialog.window?.setLayout((resources.
+            displayMetrics.widthPixels * 0.9).toInt(),
+                ViewGroup.LayoutParams.WRAP_CONTENT)
+
             dialogBinding.tilPassword.editText?.setOnEditorActionListener{ _, actionId, event ->
                 val isEnter = event?.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN
                 val isDone = actionId == EditorInfo.IME_ACTION_DONE

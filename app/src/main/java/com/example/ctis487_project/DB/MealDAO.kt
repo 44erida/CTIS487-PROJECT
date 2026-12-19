@@ -8,14 +8,20 @@ import androidx.room.Query
 interface MealDao {
 
     @Insert
-    suspend fun insertAll(meals: List<Meal>)
+    fun insertAll(meals: List<Meal>)
 
     @Query("SELECT * FROM meals")
-    suspend fun getAll(): List<Meal>
+    fun getAll(): List<Meal>
 
     @Query("SELECT * FROM meals WHERE isDishOfTheDay = 1 LIMIT 1")
-    suspend fun getDishOfTheDay(): Meal?
+    fun getDishOfTheDay(): Meal?
 
     @Query("SELECT * FROM meals WHERE id = :id LIMIT 1")
-    suspend fun getById(id: Int): Meal?
+    fun getById(id: Int): Meal?
+
+    @Query("SELECT COUNT(*) FROM meals")
+    fun getCount(): Int
+
+    @Query("DELETE FROM meals")
+    fun deleteAll()
 }
