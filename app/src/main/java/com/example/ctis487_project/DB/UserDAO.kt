@@ -12,20 +12,20 @@ interface UserDao {
 
     // On same email situation (try/catch)
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun insert(user: User): Long
+    fun insert(user: User): Long
 
     @Query("SELECT * FROM users WHERE email = :email AND password = :password LIMIT 1")
-    suspend fun login(email: String, password: String): User?
+    fun login(email: String, password: String): User?
 
     @Query("SELECT * FROM users WHERE email = :email LIMIT 1")
-    suspend fun getByEmail(email: String): User?
+    fun getByEmail(email: String): User?
 
     @Query("SELECT * FROM users WHERE id = :id LIMIT 1")
-    suspend fun getById(id: Int): User?
+    fun getById(id: Int): User?
 
     @Update
-    suspend fun update(user: User)
+    fun update(user: User)
 
     @Delete
-    suspend fun delete(user: User)
+    fun delete(user: User)
 }

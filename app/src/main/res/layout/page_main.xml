@@ -112,7 +112,7 @@ android:fillViewport="true">
                 app:startIconDrawable="@drawable/ic_email">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etProfileName"
+                    android:id="@+id/etUserMail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress" />
@@ -129,7 +129,7 @@ android:fillViewport="true">
                >
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etProfileMail"
+                    android:id="@+id/etUserPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPassword" />

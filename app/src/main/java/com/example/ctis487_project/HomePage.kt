@@ -30,9 +30,7 @@ class HomePage : AppCompatActivity() {
         layoutManager.orientation = LinearLayoutManager.VERTICAL
         homeBinding.rvSafeMeals.layoutManager = layoutManager
 
-        /*  homeBinding.btnSeeAllMeals.setOnClickListener {
 
-          }*/
 
         homeBinding.bottomNav.selectedItemId = R.id.nav_home
         homeBinding.bottomNav.setOnItemSelectedListener { item ->

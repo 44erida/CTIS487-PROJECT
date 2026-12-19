@@ -6,15 +6,39 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.ctis487_project.DB.AppDatabase
 import com.example.ctis487_project.databinding.ActivityProfilePageBinding
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
+import kotlinx.coroutines.launch
 import kotlin.jvm.java
 
 class ProfilePage : AppCompatActivity() {
     lateinit var profileBinding : ActivityProfilePageBinding
+    lateinit var appDb : AppDatabase
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         profileBinding = ActivityProfilePageBinding.inflate(layoutInflater)
         setContentView(profileBinding.root)
+
+        appDb = AppDatabase.getInstance(this)
+
+        val email = intent.getStringExtra("USER_EMAIL")
+            ?: getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
+                .getString("logged_in_email", null)
+
+        if (email != null) {
+            lifecycleScope.launch {
+                val user = appDb.userDao().getByEmail(email)
+                if (user != null) {
+                    profileBinding.tvFullNameDisplay.text = user.fullName
+                    profileBinding.tvEmailDisplay.text = user.email
+                    applyCheckedChips(profileBinding.chipGroupProfileAllergies, user.allergies)
+                    applyCheckedChips(profileBinding.chipGroupProfileRestrictions, user.restrictions)
+                }
+            }
+        }
 
         profileBinding.bottomNav.selectedItemId = R.id.nav_profile
 
@@ -42,4 +66,23 @@ class ProfilePage : AppCompatActivity() {
             startActivity(Intent(this, MainPage::class.java))
         }
     }
+
+    private fun applyCheckedChips(chipGroup: ChipGroup, savedCsv: String?) {
+        val savedValues = savedCsv
+            ?.split(",")
+            ?.map { it.trim().lowercase() }
+            ?.filter { it.isNotEmpty() }
+            ?.toSet()
+            ?: emptySet()
+
+        chipGroup.clearCheck()
+
+        for (i in 0 until chipGroup.childCount) {
+            val child = chipGroup.getChildAt(i)
+            if (child is Chip) {
+                child.isChecked = child.text.toString().trim().lowercase() in savedValues
+            }
+        }
+    }
+
 }
