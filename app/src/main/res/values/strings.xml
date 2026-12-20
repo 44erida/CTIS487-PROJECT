@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">CTIS487_PROJECT</string>
+    <string name="app_name">AllergyGuard</string>
     <string name="loginTV">LOG IN</string>
     <string name="btnLogout">Log Out</string>
     <string name="btnDeleteAcc">Delete Your Account</string>
