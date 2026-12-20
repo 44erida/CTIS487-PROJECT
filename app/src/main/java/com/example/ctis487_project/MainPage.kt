@@ -53,18 +53,36 @@ class MainPage : AppCompatActivity() {
             displayMetrics.widthPixels * 0.9).toInt(),
                 ViewGroup.LayoutParams.WRAP_CONTENT)
 
-            dialogBinding.tilPassword.editText?.setOnEditorActionListener{ _, actionId, event ->
-                val isEnter = event?.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN
-                val isDone = actionId == EditorInfo.IME_ACTION_DONE
-
-                if (isEnter || isDone) {
-                    dialog.dismiss()
-                    val intent = Intent(this, ProfilePage::class.java)
-                    startActivity(intent)
-                    true
-                } else {
-                    false
+            dialogBinding.btnLogin.setOnClickListener {
+                if (dialogBinding.etUserMail.text.isNullOrBlank() || dialogBinding.etUserMail.text.isNullOrBlank()){
+                    Toast.makeText(
+                        this@MainPage,
+                        "Email or password cannot be blank",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
+                else if (appDB.userDao().getByEmail(dialogBinding.etUserMail.text.toString())!=null){
+                    val user = appDB.userDao().getByEmail(dialogBinding.etUserMail.text.toString())
+                    if(user!!.password.equals(dialogBinding.etUserPassword.text.toString())){
+                        openUserProfile(user.email)
+                        dialog.dismiss()
+                    }
+                    else{
+                        Toast.makeText(
+                            this@MainPage,
+                            "Incorrect password",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+                else{
+                    Toast.makeText(
+                        this@MainPage,
+                        "No user with that email was found.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+                dialog.dismiss()
             }
         }
         mainBinding.btnCreateAccount.setOnClickListener {
@@ -80,6 +98,14 @@ class MainPage : AppCompatActivity() {
                     mainBinding.chipGroupRestrictions.findViewById<Chip>(chipId).text.toString()
                 }
             val restrictionsString = selectedRestrictions.joinToString(",")
+            if (fullName.isNullOrBlank() || email.isNullOrBlank() || password.isNullOrBlank()){
+                Toast.makeText(
+                    this@MainPage,
+                    "Name, email or password cannot be blank",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            else {
             val user = User(0, fullName, email, password, restrictionsString, allergiesString)
 
             val existingUser = appDB.userDao().getByEmail(email)
@@ -99,9 +125,9 @@ class MainPage : AppCompatActivity() {
                 ).show()
                 openUserProfile(user.email)
             }
+            }
         }
-
-        }
+    }
     private fun openUserProfile(email: String) {
         getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
             .edit()

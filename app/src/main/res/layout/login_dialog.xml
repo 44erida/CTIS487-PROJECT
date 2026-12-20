@@ -67,4 +67,13 @@
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
+
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="0"
+        android:background="@color/iconColor"
+        android:text="@string/btnLogin"
+        android:textSize="20sp" />
 </LinearLayout>

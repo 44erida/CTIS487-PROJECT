@@ -3,4 +3,5 @@
     <string name="loginTV">LOG IN</string>
     <string name="btnLogout">Log Out</string>
     <string name="btnDeleteAcc">Delete Your Account</string>
+    <string name="btnLogin"><![CDATA[Log In ->]]></string>
 </resources>
