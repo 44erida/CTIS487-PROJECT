@@ -1,5 +1,6 @@
 package com.example.ctis487_project
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -56,6 +57,28 @@ class ProfilePage : AppCompatActivity() {
                 val restrictionsString = restrictionsUpdated.joinToString(",")
 
                 appDb.userDao().update(User(user!!.id,user.fullName,user.email,user.password,restrictionsString,allergiesString))
+            }
+        }
+
+        profileBinding.btnDeleteAcc.setOnClickListener {
+            if (email != null) {
+                val user = appDb.userDao().getByEmail(email)
+
+                if (user!= null){
+                AlertDialog.Builder(this)
+                    .setTitle("Delete Account")
+                    .setMessage("Are you sure you want to delete your account?")
+                    .setPositiveButton("OK") { _, _ ->
+
+                        appDb.userDao().delete(user)// or your existing delete method
+                        val intent = Intent(this@ProfilePage, MainPage::class.java)
+                        startActivity(intent)
+                    }
+                    .setNegativeButton("Cancel") { dialog, _ ->
+                        dialog.dismiss()
+                    }
+                    .show()
+            }
             }
         }
 
