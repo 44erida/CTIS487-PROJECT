@@ -2,35 +2,35 @@ package com.example.ctis487_project
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.ctis487_project.DB.AppDatabase
 import com.example.ctis487_project.databinding.ActivityProfilePageBinding
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlin.jvm.java
+import kotlinx.coroutines.withContext
 
 class ProfilePage : AppCompatActivity() {
-    lateinit var profileBinding : ActivityProfilePageBinding
-    lateinit var appDb : AppDatabase
+    lateinit var profileBinding: ActivityProfilePageBinding
+    lateinit var appDb: AppDatabase
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         profileBinding = ActivityProfilePageBinding.inflate(layoutInflater)
         setContentView(profileBinding.root)
 
         appDb = AppDatabase.getInstance(this)
-
+        val prefs = getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
         val email = intent.getStringExtra("USER_EMAIL")
-            ?: getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
-                .getString("logged_in_email", null)
+            ?: prefs.getString("logged_in_email", null)
 
         if (email != null) {
             lifecycleScope.launch {
-                val user = appDb.userDao().getByEmail(email)
+                val user = withContext(Dispatchers.IO) {
+                    appDb.userDao().getByEmail(email)
+                }
                 if (user != null) {
                     profileBinding.tvFullNameDisplay.text = user.fullName
                     profileBinding.tvEmailDisplay.text = user.email
@@ -39,7 +39,6 @@ class ProfilePage : AppCompatActivity() {
                 }
             }
         }
-
         profileBinding.bottomNav.selectedItemId = R.id.nav_profile
 
         profileBinding.bottomNav.setOnItemSelectedListener { item ->
@@ -56,17 +55,18 @@ class ProfilePage : AppCompatActivity() {
                     startActivity(Intent(this, AlertsPage::class.java))
                     true
                 }
-                R.id.nav_profile -> true // Already on ProfilePage
+                R.id.nav_profile -> true
                 else -> false
             }
         }
-
         profileBinding.btnLogout.setOnClickListener {
-            finish()
-            startActivity(Intent(this, MainPage::class.java))
+            prefs.edit().remove("logged_in_email").apply()
+            startActivity(
+                Intent(this, MainPage::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            )
         }
     }
-
     private fun applyCheckedChips(chipGroup: ChipGroup, savedCsv: String?) {
         val savedValues = savedCsv
             ?.split(",")
@@ -84,5 +84,4 @@ class ProfilePage : AppCompatActivity() {
             }
         }
     }
-
 }

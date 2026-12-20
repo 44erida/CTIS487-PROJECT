@@ -24,4 +24,7 @@ interface MealDao {
 
     @Query("DELETE FROM meals")
     fun deleteAll()
+
+    @Query("DELETE FROM meals WHERE id = :id")
+    fun deleteById(id: Int)
 }
