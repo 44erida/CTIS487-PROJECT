@@ -45,7 +45,7 @@ class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>, var cu
         val mealWords = mealTags.toWordSet()
 
         val hasSharedWord = userWords.isNotEmpty() && userWords.intersect(mealWords).isNotEmpty()
-        if (hasSharedWord == false) return false
+        if (hasSharedWord == false && userWords.isNotEmpty()) return false
 
         return true
     }
