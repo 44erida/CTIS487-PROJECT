@@ -7,7 +7,7 @@
     "calories": 420,
     "recipe": "1. Marinate chicken breast with lemon juice, olive oil, garlic and herbs for 10 minutes.\n2. Cook quinoa in water for 15 minutes.\n3. Grill the chicken 6-7 minutes per side.\n4. Serve over quinoa with cucumber and cherry tomatoes.",
     "allergens": "",
-    "dietTags": "Halal,Low Sodium,No Added Sugar",
+    "dietTags": "Halal,Low Sodium,No Added Sugar, safe",
     "isDishOfTheDay": true
   },
   {
@@ -18,7 +18,7 @@
     "calories": 480,
     "recipe": "1. Preheat oven to 200°C.\n2. Cube sweet potatoes, toss with olive oil and salt, bake 15 minutes.\n3. Add salmon fillets with lemon slices and bake another 15 minutes.\n4. Serve with steamed greens.",
     "allergens": "",
-    "dietTags": "Halal,No Added Sugar",
+    "dietTags": "Halal,No Added Sugar, safe",
     "isDishOfTheDay": false
   },
   {
@@ -62,7 +62,7 @@
     "calories": 340,
     "recipe": "1. Press and cube the tofu, then pan-fry until golden.\n2. Stir-fry broccoli, peppers and carrots.\n3. Add tofu back with ginger and garlic.\n4. Serve hot over rice.",
     "allergens": "Soy",
-    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar",
+    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar, safe",
     "isDishOfTheDay": false
   },
   {
