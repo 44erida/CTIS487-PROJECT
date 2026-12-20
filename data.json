@@ -141,5 +141,82 @@
     "allergens": "Peanuts,Soy,Gluten,Wheat",
     "dietTags": "Vegan,Vegetarian",
     "isDishOfTheDay": false
+  },
+  {
+    "name": "Blueberry Oatmeal",
+    "swapTip": "Try diced apple instead of blueberries.",
+    "imageRes": "meal_blueberry_oats",
+    "prepMinutes": 10,
+    "calories": 280,
+    "recipe": "1. Simmer half a cup of rolled oats with one cup of water for five minutes.\n2. Stir in half a mashed banana and cinnamon.\n3. Top with half a cup of blueberries.",
+    "allergens": "Oats",
+    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar,Low Sodium",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Tomato Basil Soup",
+    "swapTip": "Add roasted red pepper for a sweeter finish.",
+    "imageRes": "meal_tomato_soup",
+    "prepMinutes": 25,
+    "calories": 175,
+    "recipe": "1. Soften half a chopped onion in two teaspoons of olive oil.\n2. Add three chopped tomatoes and half a cup of water. Simmer for 15 minutes.\n3. Blend with basil until smooth.",
+    "allergens": "",
+    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar,Low Sodium",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Beef & Broccoli Rice Bowl",
+    "swapTip": "Replace rice with steamed cauliflower.",
+    "imageRes": "meal_beef_rice",
+    "prepMinutes": 15,
+    "calories": 510,
+    "recipe": "1. Steam one cup of broccoli until tender.\n2. Heat 120 g of fully cooked beef strips with minced garlic and a teaspoon of soy sauce.\n3. Arrange over one cup of hot cooked rice with the broccoli.",
+    "allergens": "Soy,Wheat,Gluten",
+    "dietTags": "No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Mango Lime Sorbet",
+    "swapTip": "Use frozen pineapple for a tangier scoop.",
+    "imageRes": "meal_mango_sorbet",
+    "prepMinutes": 5,
+    "calories": 155,
+    "recipe": "1. Let 250 g of frozen mango soften slightly.\n2. Blend with one tablespoon of lime juice and a splash of water.\n3. Scrape down the sides and blend until creamy. Serve immediately.",
+    "allergens": "",
+    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar,Low Sodium",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Cucumber & Feta Greek Salad",
+    "swapTip": "Use lemon juice in place of vinegar.",
+    "imageRes": "meal_greek_salad",
+    "prepMinutes": 10,
+    "calories": 275,
+    "recipe": "1. Slice one cucumber, one tomato and a little red onion.\n2. Toss with five olives, oregano, vinegar and two teaspoons of olive oil.\n3. Crumble 40 g of vegetarian feta over the salad.",
+    "allergens": "Dairy",
+    "dietTags": "Vegetarian,Keto,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Black Bean & Corn Bowl",
+    "swapTip": "Use parsley instead of cilantro.",
+    "imageRes": "meal_bean_bowl",
+    "prepMinutes": 10,
+    "calories": 410,
+    "recipe": "1. Rinse a cup of cooked black beans and half a cup of cooked corn.\n2. Toss with chopped tomato, lime juice and cilantro.\n3. Top with a quarter of an avocado.",
+    "allergens": "",
+    "dietTags": "Vegan,Vegetarian,Halal,No Added Sugar",
+    "isDishOfTheDay": false
+  },
+  {
+    "name": "Banana Oat Pancakes",
+    "swapTip": "Top with fresh berries instead of syrup.",
+    "imageRes": "meal_banana_pancakes",
+    "prepMinutes": 15,
+    "calories": 355,
+    "recipe": "1. Mash one ripe banana.\n2. Whisk with one egg, half a cup of ground oats and cinnamon.\n3. Cook small pancakes in a nonstick pan over medium heat until fully cooked through, turning once.",
+    "allergens": "Egg,Oats",
+    "dietTags": "Vegetarian,Halal,No Added Sugar",
+    "isDishOfTheDay": false
   }
 ]
