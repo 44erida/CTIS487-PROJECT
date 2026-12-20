@@ -98,10 +98,6 @@ class ProfilePage : AppCompatActivity() {
                     startActivity(Intent(this, HomePage::class.java))
                     true
                 }
-                R.id.nav_alerts -> {
-                    startActivity(Intent(this, AlertsPage::class.java))
-                    true
-                }
                 R.id.nav_profile -> true
                 else -> false
             }

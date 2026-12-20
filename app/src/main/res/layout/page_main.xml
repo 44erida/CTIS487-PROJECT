@@ -163,7 +163,7 @@ android:fillViewport="true">
             style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Peanuts (Severe)" />
+            android:text="Peanuts" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipGluten"
@@ -177,7 +177,7 @@ android:fillViewport="true">
             style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Dairy / Lactose" />
+            android:text="Dairy" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipTreeNuts"

@@ -45,14 +45,6 @@
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnBackToHome"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Meals"
-                    android:textAllCaps="false"
-                    android:textColor="#1C5977" />
             </LinearLayout>
 
             <TextView
@@ -166,6 +158,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Soy" />
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipProfileWheat"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Wheat" />
             </com.google.android.material.chip.ChipGroup>
 
             <!-- Dietary Restrictions -->
@@ -223,6 +221,13 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Low Sodium" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipProfileHalal"
+                    style="@style/Widget.MaterialComponents.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Halal" />
             </com.google.android.material.chip.ChipGroup>
 
             <!-- Save Changes Button -->

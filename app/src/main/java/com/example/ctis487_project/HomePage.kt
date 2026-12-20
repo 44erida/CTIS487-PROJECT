@@ -170,10 +170,6 @@ class HomePage : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_home -> true
 
-                R.id.nav_alerts -> {
-                    startActivity(Intent(this, AlertsPage::class.java))
-                    true
-                }
                 R.id.nav_profile -> {
                     startActivity(Intent(this, ProfilePage::class.java))
                     true
