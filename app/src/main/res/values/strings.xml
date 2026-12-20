@@ -4,4 +4,8 @@
     <string name="btnLogout">Log Out</string>
     <string name="btnDeleteAcc">Delete Your Account</string>
     <string name="btnLogin"><![CDATA[Log In ->]]></string>
+    <string name="tvRecipeTitle">"Recipes "</string>
+    <string name="tvRecipeSubtitle">Healthy recipes for you!</string>
+    <string name="tvRecipeName">Recipe Name</string>
+    <string name="tvRecipeDetails">Details for this recipe go here</string>
 </resources>

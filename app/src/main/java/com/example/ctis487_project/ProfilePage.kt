@@ -5,12 +5,11 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.ctis487_project.DB.AppDatabase
+import com.example.ctis487_project.DB.User
 import com.example.ctis487_project.databinding.ActivityProfilePageBinding
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class ProfilePage : AppCompatActivity() {
     lateinit var profileBinding: ActivityProfilePageBinding
@@ -22,15 +21,16 @@ class ProfilePage : AppCompatActivity() {
         setContentView(profileBinding.root)
 
         appDb = AppDatabase.getInstance(this)
+
         val prefs = getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
+
         val email = intent.getStringExtra("USER_EMAIL")
             ?: prefs.getString("logged_in_email", null)
 
         if (email != null) {
             lifecycleScope.launch {
-                val user = withContext(Dispatchers.IO) {
-                    appDb.userDao().getByEmail(email)
-                }
+                val user = appDb.userDao().getByEmail(email)
+
                 if (user != null) {
                     profileBinding.tvFullNameDisplay.text = user.fullName
                     profileBinding.tvEmailDisplay.text = user.email
@@ -39,16 +39,32 @@ class ProfilePage : AppCompatActivity() {
                 }
             }
         }
+
+
+        profileBinding.btnUpdateProfile.setOnClickListener {
+            if (email != null) {
+                val user = appDb.userDao().getByEmail(email)
+                val allergiesUpdated =
+                    profileBinding.chipGroupProfileAllergies.checkedChipIds.map { chipId ->
+                        profileBinding.chipGroupProfileAllergies.findViewById<Chip>(chipId).text.toString()
+                    }
+                val allergiesString = allergiesUpdated.joinToString(",")
+                val restrictionsUpdated =
+                    profileBinding.chipGroupProfileRestrictions.checkedChipIds.map { chipId ->
+                        profileBinding.chipGroupProfileRestrictions.findViewById<Chip>(chipId).text.toString()
+                    }
+                val restrictionsString = restrictionsUpdated.joinToString(",")
+
+                appDb.userDao().update(User(user!!.id,user.fullName,user.email,user.password,restrictionsString,allergiesString))
+            }
+        }
+
         profileBinding.bottomNav.selectedItemId = R.id.nav_profile
 
         profileBinding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
                     startActivity(Intent(this, HomePage::class.java))
-                    true
-                }
-                R.id.nav_search -> {
-                    startActivity(Intent(this, AdditivesPage::class.java))
                     true
                 }
                 R.id.nav_alerts -> {

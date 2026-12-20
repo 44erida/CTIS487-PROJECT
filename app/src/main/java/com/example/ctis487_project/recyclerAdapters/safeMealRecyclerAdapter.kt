@@ -1,18 +1,18 @@
 package com.example.ctis487_project.recyclerAdapters
 
-import android.app.Dialog
 import android.content.Context
-import android.graphics.Color
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.ctis487_project.DB.Meal
+import com.example.ctis487_project.DB.User
 import com.example.ctis487_project.R
+import com.example.ctis487_project.RecipePage
 import com.example.ctis487_project.databinding.ItemRiskyMealBinding
 import com.example.ctis487_project.databinding.ItemSafeMealBinding
 
-class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>)
+class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>, var currentUser: User?)
     : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     companion object {
         const val TYPE_SAFE = 0
@@ -27,10 +27,30 @@ class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>)
         notifyDataSetChanged()
     }
 
-    override fun getItemViewType(position: Int): Int {
-        return if (arr[position].dietTags.contains("safe", ignoreCase = true)) TYPE_SAFE else TYPE_RISKY
+    private fun isMealSafe(meal: Meal, user: User?): Boolean {
+        if (user == null) return true
+
+        val userAllergenWords = user.allergies.toWordSet()
+        val mealAllergenWords = meal.allergens.toWordSet()
+        val hasAllergenConflict =
+            userAllergenWords.isNotEmpty() && userAllergenWords.intersect(mealAllergenWords).isNotEmpty()
+        if (hasAllergenConflict) return false
+
+        val userRestrictions = currentUser?.restrictions.orEmpty()
+        val mealTags = meal.dietTags
+
+        val userWords = userRestrictions.toWordSet()
+        val mealWords = mealTags.toWordSet()
+
+        val hasSharedWord = userWords.isNotEmpty() && userWords.intersect(mealWords).isNotEmpty()
+        if (hasSharedWord == false) return false
+
+        return true
     }
 
+    override fun getItemViewType(position: Int): Int {
+        return if (isMealSafe(arr[position], currentUser)) TYPE_SAFE else TYPE_RISKY
+    }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(con)
         return if (viewType == TYPE_SAFE)
@@ -47,6 +67,15 @@ class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>)
                 holder.bindItem.tvMealSafeTag.text = selected.dietTags
                 holder.bindItem.tvMealSwapTip.text = selected.swapTip
                 holder.bindItem.ivMealThumb.setImageResource(R.drawable.food)
+
+                val context = holder.bindItem.openMeal.context
+                holder.bindItem.openMeal.setOnClickListener {
+                    val intent = Intent(context, RecipePage::class.java).apply {
+                        putExtra("meal_recipe", selected.recipe)
+                        putExtra("name",selected.name)
+                    }
+                    context.startActivity(intent)
+                }
             }
             is riskyMeal -> {
                 holder.bindItem.tvRiskyMealName.text = selected.name
@@ -62,4 +91,10 @@ class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>)
         arr.removeAt(position)
         notifyItemRemoved(position)
     }
+    private fun String.toWordSet(): Set<String> =
+        lowercase()
+            .split(Regex("[^a-z0-9]+"))
+            .map { it.trim() }
+            .filter { it.length > 1 } // drops stray single letters like "s" or "-"
+            .toSet()
 }

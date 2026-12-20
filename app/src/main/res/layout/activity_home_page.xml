@@ -204,18 +204,6 @@
                                 app:chipMinHeight="28dp" />
                         </com.google.android.material.chip.ChipGroup>
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnViewDish"
-                            android:layout_width="match_parent"
-                            android:layout_height="46dp"
-                            android:layout_marginTop="12dp"
-                            android:backgroundTint="#20B2AA"
-                            android:text="View Recipe &amp; Swap Tips"
-                            android:textAllCaps="false"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14sp"
-                            android:textStyle="bold"
-                            app:cornerRadius="23dp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

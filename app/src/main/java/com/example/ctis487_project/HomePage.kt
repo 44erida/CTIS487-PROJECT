@@ -72,7 +72,11 @@ class HomePage : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        safeMealsAdapter = safeMealRecyclerAdapter(this, ArrayList())
+        val email = getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
+            .getString("logged_in_email", null) ?: return
+        val currentUser =  appDB.userDao().getByEmail(email)
+
+        safeMealsAdapter = safeMealRecyclerAdapter(this, ArrayList(),currentUser)
         homeBinding.rvSafeMeals.layoutManager = LinearLayoutManager(this)
         homeBinding.rvSafeMeals.adapter = safeMealsAdapter
     }
@@ -157,10 +161,7 @@ class HomePage : AppCompatActivity() {
         homeBinding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> true
-                R.id.nav_search -> {
-                    startActivity(Intent(this, AdditivesPage::class.java))
-                    true
-                }
+
                 R.id.nav_alerts -> {
                     startActivity(Intent(this, AlertsPage::class.java))
                     true

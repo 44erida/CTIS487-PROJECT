@@ -67,6 +67,7 @@
         </LinearLayout>
 
         <ImageView
+            android:id="@+id/openMeal"
             android:layout_width="20dp"
             android:layout_height="20dp"
             android:contentDescription="Open meal"

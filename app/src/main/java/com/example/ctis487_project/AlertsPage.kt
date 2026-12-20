@@ -2,10 +2,7 @@ package com.example.ctis487_project
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.example.ctis487_project.databinding.ActivityAlertsPageBinding
 
 class AlertsPage : AppCompatActivity() {
@@ -21,10 +18,7 @@ class AlertsPage : AppCompatActivity() {
                     startActivity(Intent(this, HomePage::class.java))
                     true
                 }
-                R.id.nav_search -> {
-                    startActivity(Intent(this, AdditivesPage::class.java))
-                    true
-                }
+
                 R.id.nav_alerts -> {
                     startActivity(Intent(this, AlertsPage::class.java))
                     true
