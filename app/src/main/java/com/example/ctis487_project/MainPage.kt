@@ -35,6 +35,8 @@ class MainPage : AppCompatActivity() {
                 val remoteUsers = response.body() ?: return
                 for (u in remoteUsers) {
                     val normalizedEmail = u.email.trim().lowercase()
+                    val prefs = getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
+                    if (prefs.getBoolean("deleted_" + normalizedEmail, false)) continue
                     if (appDB.userDao().getByEmail(normalizedEmail) == null) {
                         appDB.userDao().insert(u.copy(id = 0, email = normalizedEmail))
                     }
@@ -54,7 +56,7 @@ class MainPage : AppCompatActivity() {
                 ViewGroup.LayoutParams.WRAP_CONTENT)
 
             dialogBinding.btnLogin.setOnClickListener {
-                if (dialogBinding.etUserMail.text.isNullOrBlank() || dialogBinding.etUserMail.text.isNullOrBlank()){
+                if (dialogBinding.etUserMail.text.isNullOrBlank() || dialogBinding.etUserPassword.text.isNullOrBlank()){
                     Toast.makeText(
                         this@MainPage,
                         "Email or password cannot be blank",
@@ -82,7 +84,6 @@ class MainPage : AppCompatActivity() {
                         Toast.LENGTH_LONG
                     ).show()
                 }
-                dialog.dismiss()
             }
         }
         mainBinding.btnCreateAccount.setOnClickListener {

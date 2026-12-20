@@ -70,8 +70,16 @@ class ProfilePage : AppCompatActivity() {
                     .setMessage("Are you sure you want to delete your account?")
                     .setPositiveButton("OK") { _, _ ->
 
-                        appDb.userDao().delete(user)// or your existing delete method
+                        appDb.userDao().delete(user)
+                        prefs.edit()
+                            .putBoolean("deleted_" + user.email.trim().lowercase(), true)
+                            .remove("hidden_" + user.id)
+                            .remove("logged_in_email")
+                            .apply()
+                        androidx.work.WorkManager.getInstance(this).cancelUniqueWork("daily_dish")
+                        androidx.core.app.NotificationManagerCompat.from(this).cancel(1)
                         val intent = Intent(this@ProfilePage, MainPage::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         startActivity(intent)
                     }
                     .setNegativeButton("Cancel") { dialog, _ ->

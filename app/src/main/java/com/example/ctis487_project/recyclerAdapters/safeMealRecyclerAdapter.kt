@@ -23,7 +23,9 @@ class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>, var cu
 
     fun updateList(newList: List<Meal>) {
         arr.clear()
-        arr.addAll(newList)
+        val prefs = con.getSharedPreferences("allergy_guard_prefs", Context.MODE_PRIVATE)
+        val hidden = prefs.getStringSet("hidden_" + currentUser?.id, emptySet()).orEmpty()
+        arr.addAll(newList.filterNot { it.imageRes in hidden })
         notifyDataSetChanged()
     }
 
@@ -61,23 +63,27 @@ class safeMealRecyclerAdapter(var con: Context, var arr: ArrayList<Meal>, var cu
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val selected = arr[position]
+        val imageId = con.resources.getIdentifier(selected.imageRes, "drawable", con.packageName)
+        val photo = if (imageId != 0) imageId else R.drawable.food
         when (holder) {
             is safeMeal -> {
                 holder.bindItem.tvMealName.text = selected.name
                 holder.bindItem.tvMealSafeTag.text = selected.dietTags
                 holder.bindItem.tvMealSwapTip.text = selected.swapTip
-                holder.bindItem.ivMealThumb.setImageResource(R.drawable.food)
+                holder.bindItem.ivMealThumb.setImageResource(photo)
 
                 val context = holder.bindItem.openMeal.context
                 holder.bindItem.openMeal.setOnClickListener {
                     val intent = Intent(context, RecipePage::class.java).apply {
                         putExtra("meal_recipe", selected.recipe)
                         putExtra("name",selected.name)
+                        putExtra("photo", photo)
                     }
                     context.startActivity(intent)
                 }
             }
             is riskyMeal -> {
+                holder.bindItem.ivRiskyThumb.setImageResource(photo)
                 holder.bindItem.tvRiskyMealName.text = selected.name
                 holder.bindItem.tvRiskyTag.text = selected.dietTags
                 holder.bindItem.tvRiskyWarning.text = selected.swapTip

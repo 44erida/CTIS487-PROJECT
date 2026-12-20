@@ -17,6 +17,7 @@ class RecipePage : AppCompatActivity() {
 
         recipeBinding.tvRecipeName.text = name
         recipeBinding.tvRecipeDetails.text = recipe
+        recipeBinding.ivMealPhoto.setImageResource(intent.getIntExtra("photo", R.drawable.food))
 
         recipeBinding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {

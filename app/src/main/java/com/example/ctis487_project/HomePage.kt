@@ -44,6 +44,12 @@ class HomePage : AppCompatActivity() {
 
         appDB = AppDatabase.getInstance(this)
 
+        val prefs = getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
+        if (!prefs.contains("logged_in_email")) {
+            finish()
+            return
+        }
+        homeBinding.ivDishImage.setImageResource(R.drawable.meal_chicken_quinoa)
         setupRecyclerView()
         setupSwipeToDelete()
         loadMeals()
@@ -99,9 +105,11 @@ class HomePage : AppCompatActivity() {
                 safeMealsAdapter.removeAt(pos)
                 playSwipeSound()
                 updateEmptyState()
-                lifecycleScope.launch(Dispatchers.IO) {
-                    appDB.mealDao().deleteById(meal.id)
-                }
+                val user = safeMealsAdapter.currentUser ?: return
+                val prefs = getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
+                val key = "hidden_" + user.id
+                val hidden = prefs.getStringSet(key, emptySet()).orEmpty()
+                prefs.edit().putStringSet(key, hidden + meal.imageRes).apply()
             }
         }
         ItemTouchHelper(callback).attachToRecyclerView(homeBinding.rvSafeMeals)
