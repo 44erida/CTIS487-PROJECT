@@ -49,8 +49,8 @@ class HomePage : AppCompatActivity() {
         loadMeals()
         setupBottomNav()
         scheduleDailyDish()
+        showUserName()
     }
-
     private fun scheduleDailyDish() {
         if (Build.VERSION.SDK_INT >= 33) {
             notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -128,6 +128,20 @@ class HomePage : AppCompatActivity() {
                 showMealsFromDb()
             }
         })
+    }
+
+    private fun showUserName() {
+        val email = getSharedPreferences("allergy_guard_prefs", MODE_PRIVATE)
+            .getString("logged_in_email", null) ?: return
+
+        lifecycleScope.launch {
+            val user = withContext(Dispatchers.IO) {
+                appDB.userDao().getByEmail(email)
+            }
+            if (user != null) {
+                homeBinding.tvGreeting.text = "Hello, ${user.fullName}!"
+            }
+        }
     }
 
     private fun showMealsFromDb() {
