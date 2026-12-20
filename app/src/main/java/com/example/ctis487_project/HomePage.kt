@@ -1,7 +1,6 @@
 package com.example.ctis487_project
 
 import android.Manifest
-import android.R.attr.start
 import android.content.Intent
 import android.media.MediaPlayer
 import android.os.Build
@@ -24,7 +23,6 @@ import com.example.ctis487_project.retrofit.ApiClient
 import com.example.ctis487_project.retrofit.ApiService
 import com.example.ctis487_project.workers.DailyDishWorker
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable.start
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import retrofit2.Call
@@ -36,6 +34,8 @@ class HomePage : AppCompatActivity() {
     lateinit var homeBinding: ActivityHomePageBinding
     lateinit var safeMealsAdapter: safeMealRecyclerAdapter
     lateinit var appDB: AppDatabase
+    private val notifPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,29 +48,28 @@ class HomePage : AppCompatActivity() {
         setupSwipeToDelete()
         loadMeals()
         setupBottomNav()
-
-         val notifPermission =
-            registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
-
-        fun scheduleDailyDish() {
-            if (Build.VERSION.SDK_INT >= 33) {
-                notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-            val request = PeriodicWorkRequestBuilder<DailyDishWorker>(24, TimeUnit.HOURS).build()
-            WorkManager.getInstance(this).enqueueUniquePeriodicWork(
-                "daily_dish", ExistingPeriodicWorkPolicy.KEEP, request
-            )
-        }
-
-         fun playSwipeSound() {
-            MediaPlayer.create(this, R.raw.donotpanic)?.apply {
-                setOnCompletionListener { it.release() }
-                start()
-            }
-        }
+        scheduleDailyDish()
     }
 
+    private fun scheduleDailyDish() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        val request = PeriodicWorkRequestBuilder<DailyDishWorker>(24, TimeUnit.HOURS).build()
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "daily_dish", ExistingPeriodicWorkPolicy.KEEP, request
+        )
+    }
 
+    private fun playSwipeSound() {
+        val player = MediaPlayer.create(this, R.raw.donotpanic) ?: return
+        player.setOnCompletionListener { it.release() }
+        player.start()
+    }
+    private fun updateEmptyState() {
+        homeBinding.lottieEmpty.visibility =
+            if (safeMealsAdapter.itemCount == 0) View.VISIBLE else View.GONE
+    }
 
     private fun setupRecyclerView() {
         safeMealsAdapter = safeMealRecyclerAdapter(this, ArrayList())
@@ -94,6 +93,8 @@ class HomePage : AppCompatActivity() {
 
                 val meal = safeMealsAdapter.getItemAt(pos)
                 safeMealsAdapter.removeAt(pos)
+                playSwipeSound()
+                updateEmptyState()
                 lifecycleScope.launch(Dispatchers.IO) {
                     appDB.mealDao().deleteById(meal.id)
                 }
@@ -101,6 +102,7 @@ class HomePage : AppCompatActivity() {
         }
         ItemTouchHelper(callback).attachToRecyclerView(homeBinding.rvSafeMeals)
     }
+
     private fun loadMeals() {
         val apiService = ApiClient.getClient().create(ApiService::class.java)
 
@@ -115,6 +117,7 @@ class HomePage : AppCompatActivity() {
                             appDB.mealDao().getAll()
                         }
                         safeMealsAdapter.updateList(saved)
+                        updateEmptyState()
                     }
                 } else {
                     showMealsFromDb()
@@ -131,6 +134,7 @@ class HomePage : AppCompatActivity() {
         lifecycleScope.launch {
             val saved = withContext(Dispatchers.IO) { appDB.mealDao().getAll() }
             safeMealsAdapter.updateList(saved)
+            updateEmptyState()
         }
     }
 
