@@ -16,6 +16,13 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <ImageView
+            android:id="@+id/ivRiskyThumb"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginBottom="8dp"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no" />
         <TextView
             android:id="@+id/tvRiskyTag"
             android:layout_width="wrap_content"
